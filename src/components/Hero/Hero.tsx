@@ -30,10 +30,7 @@ export default function Hero() {
         <p className="hero__role">
           Desarrollador <strong>full stack</strong>
         </p>
-        <p className="hero__intro">
-          Creo aplicaciones con React, TypeScript y Node.js para simplificar el trabajo diario de
-          los equipos.
-        </p>
+        <p className="hero__intro">Como puedo ayudarte?</p>
         <div className="actions">
           <a className="btn btn--primary" href="#projects">
             Ver proyectos <span aria-hidden="true">↓</span>
