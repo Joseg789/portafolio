@@ -1,0 +1,134 @@
+.technology {
+  --tint: color-mix(in srgb, var(--brand) 16%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent);
+  border-radius: 0.875rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--tint), transparent 95%), var(--color-surface);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.technology img {
+  width: 2rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: var(--logo-filter, brightness(1)) drop-shadow(0 3px 7px var(--tint));
+}
+
+.technology img[data-variant="white"] {
+  --logo-filter: brightness(0) invert(1);
+}
+
+.technology img[data-variant="mint"] {
+  --logo-filter: brightness(3.5) saturate(0.8);
+}
+
+.technology img[data-variant="aws"] {
+  --logo-filter: invert(1) hue-rotate(180deg);
+}
+
+.technology--labeled {
+  flex-direction: column;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 0.7rem 0.45rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.technology--labeled img {
+  width: 2rem;
+}
+
+@media (hover: hover) {
+  .technology:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand);
+    box-shadow: 0 8px 24px var(--tint);
+  }
+}
+
+.technology[data-brand="React"] {
+  --brand: #61dafb;
+}
+.technology[data-brand="TypeScript"] {
+  --brand: #459cff;
+}
+.technology[data-brand="JavaScript"] {
+  --brand: #f7df1e;
+}
+.technology[data-brand="Next.js"] {
+  --brand: #e1eaff;
+}
+.technology[data-brand="CSS"] {
+  --brand: #369fff;
+}
+.technology[data-brand="Tailwind"] {
+  --brand: #29c9dd;
+}
+.technology[data-brand="Bootstrap"] {
+  --brand: #a673ff;
+}
+.technology[data-brand="shadcn/ui"] {
+  --brand: #f1f5ff;
+}
+.technology[data-brand="Node.js"] {
+  --brand: #82cf59;
+}
+.technology[data-brand="Express"] {
+  --brand: #dfeeff;
+}
+.technology[data-brand="MongoDB"] {
+  --brand: #53ca63;
+}
+.technology[data-brand="SQL"] {
+  --brand: #7baeff;
+}
+.technology[data-brand="PostgreSQL"] {
+  --brand: #568fc8;
+}
+.technology[data-brand="NestJS"] {
+  --brand: #f52a62;
+}
+.technology[data-brand="Django"] {
+  --brand: #45d8a2;
+}
+.technology[data-brand="Prisma"] {
+  --brand: #9eafff;
+}
+.technology[data-brand="Git"] {
+  --brand: #ff5934;
+}
+.technology[data-brand="GitHub"] {
+  --brand: #eeefff;
+}
+.technology[data-brand="Vite"] {
+  --brand: #946dff;
+}
+.technology[data-brand="Docker"] {
+  --brand: #2396ed;
+}
+.technology[data-brand="AWS"] {
+  --brand: #ffaa33;
+}
+.technology[data-brand="Figma"] {
+  --brand: #f36b56;
+}
+.technology[data-brand="Linux"] {
+  --brand: #ffc632;
+}
+.technology[data-brand="Vitest"] {
+  --brand: #a8ce55;
+}
+
+.technology[data-brand="HTML"] {
+  --brand: #ef652a;
+}

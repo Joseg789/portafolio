@@ -1,107 +1,102 @@
-// ─────────────────────────────────────────────
-//  Contact
-//  Split layout: big CTA headline + contact options list.
-//  The first item opens the ContactForm modal.
-// ─────────────────────────────────────────────
+import { useState } from "react";
+import { CONTACT_EMAIL, PROFILE, SOCIAL_PROFILES } from "../../data/portfolioData";
+import { socialIcons } from "../icons/socialIcons";
+import ContactForm from "../ContactForm";
+import plane from "./plane.svg";
+import "./Contact.css";
 
-import { useState } from 'react';
-import { SOCIAL_LINKS } from '../../data/portfolioData';
-import { useInView } from '../../hooks/useInView';
-import GitHubIcon from '../icons/GitHubIcon';
-import LinkedinIcon from '../icons/LinkedinIcon';
-import MailIcon from '../icons/MailIcon';
-import ContactForm from '../ContactForm';
-import './Contact.css';
+function ContactEmail() {
+  const [feedback, setFeedback] = useState("");
 
-const ICON_MAP = {
-  github:   GitHubIcon,
-  linkedin: LinkedinIcon,
-  mail:     MailIcon,
-} as const;
-
-export default function Contact() {
-  const [ref, inView]             = useInView<HTMLElement>();
-  const [isFormOpen, setFormOpen] = useState(false);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setFeedback("Correo copiado");
+    } catch {
+      setFeedback("Selecciona la dirección para copiarla manualmente.");
+    }
+  }
 
   return (
-    <>
-      <section
-        id="contact"
-        ref={ref}
-        className={`contact section ${inView ? 'contact--visible' : ''}`}
-        aria-label="Contacto"
-      >
-        <div className="contact__inner">
+    <div className="contact__email">
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <button aria-label="Copiar correo" title="Copiar correo" onClick={copyEmail}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          aria-hidden="true"
+        >
+          <rect x="8" y="8" width="13" height="13" rx="3" />
+          <path d="M5 16H4q-1 0-1-2V5q0-2 2-2h9q2 0 2 2" />
+        </svg>
+      </button>
+      <span role="status">{feedback}</span>
+    </div>
+  );
+}
 
-          {/* ── Left: headline ── */}
-          <div className="contact__headline-col">
-            <p className="section__label">// Contacto</p>
-            <h2 className="contact__headline">
-              ¿Trabajamos<br />
-              <span className="contact__headline-accent">juntos?</span>
-            </h2>
-            <p className="contact__subtext">
-              Estoy disponible para proyectos freelance,<br />
-              colaboraciones y oportunidades laborales.
-            </p>
-          </div>
-
-          {/* ── Right: contact options ── */}
-          <div className="contact__links" aria-label="Formas de contacto">
-
-            {/* Primary CTA: opens form modal */}
+export default function Contact() {
+  const [isFormOpen, setFormOpen] = useState(false);
+  return (
+    <section id="contact" className="section" aria-labelledby="contact-title">
+      <div className="contact">
+        <div>
+          <p className="status-label">Contacto</p>
+          <h2 id="contact-title">
+            ¿Trabajamos <span>juntos?</span>
+          </h2>
+          <p className="contact__intro">
+            Cuéntame qué quieres construir o qué perfil buscas para tu equipo.
+          </p>
+          <div className="actions">
             <button
-              type="button"
-              className="contact__link contact__link--primary"
+              className="btn btn--primary"
+              aria-haspopup="dialog"
               onClick={() => setFormOpen(true)}
-              style={{ animationDelay: '0.1s' }}
-              aria-label="Abrir formulario de contacto"
             >
-              <span className="contact__link-icon">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M3 5v14h18V5H3zm16 12H5V7l7 5 7-5v10zM5 5l7 5 7-5H5z"/>
-                </svg>
-              </span>
-              <span className="contact__link-label">Enviar mensaje</span>
-              <span className="contact__link-arrow" aria-hidden="true">→</span>
+              <socialIcons.mail /> Escribir mensaje
             </button>
-
-            {/* Divider */}
-            <div className="contact__divider" role="separator">
-              <span>o contacta directamente</span>
-            </div>
-
-            {/* Social links */}
-            {SOCIAL_LINKS.map(({ label, href, icon }, i) => {
-              const Icon = ICON_MAP[icon];
+            <a
+              className="btn contact__cv"
+              href={`${import.meta.env.BASE_URL}${PROFILE.cv}`}
+              download="CV_Jose_Sanchez.pdf"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" />
+              </svg>
+              Descargar CV (PDF)
+            </a>
+          </div>
+          <div className="actions contact__profiles">
+            {SOCIAL_PROFILES.map(({ label, href, icon }) => {
+              const Icon = socialIcons[icon];
               return (
                 <a
-                  key={label}
+                  className="contact__profile"
+                  key={href}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="contact__link"
-                  style={{ animationDelay: `${0.2 + i * 0.1}s` }}
-                  aria-label={`Contactar por ${label}`}
                 >
-                  <span className="contact__link-icon">
-                    <Icon />
-                  </span>
-                  <span className="contact__link-label">{label}</span>
-                  <span className="contact__link-arrow" aria-hidden="true">↗</span>
+                  <Icon /> {label} ↗
                 </a>
               );
             })}
           </div>
-
+          <ContactEmail />
         </div>
-      </section>
-
-      {/* ── Contact form modal ── */}
-      <ContactForm
-        isOpen={isFormOpen}
-        onClose={() => setFormOpen(false)}
-      />
-    </>
+        <img className="contact__plane" src={plane} alt="" width="330" height="270" />
+      </div>
+      <ContactForm isOpen={isFormOpen} onClose={() => setFormOpen(false)} />
+    </section>
   );
 }

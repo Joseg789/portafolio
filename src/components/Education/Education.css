@@ -1,0 +1,123 @@
+.education__studies,
+.certificates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.education__studies article {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 1.15rem;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(120deg, #112b3d, #141d32);
+  color: var(--color-text-muted);
+}
+.education__studies article:last-child {
+  background: linear-gradient(120deg, #252145, #141d32);
+}
+.education__studies p:first-child {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.education__studies article:last-child p:first-child {
+  color: #c6b6ff;
+}
+.education__studies h3 {
+  color: var(--color-text);
+  margin: 0.6rem 0;
+  line-height: 1.25;
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+}
+.education__courses {
+  margin: 1rem 0 2rem;
+  color: var(--color-text-muted);
+}
+.education__courses strong {
+  color: var(--color-text);
+}
+.education__heading {
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+}
+.education__heading span {
+  color: var(--color-accent);
+  font-size: 1rem;
+  vertical-align: middle;
+}
+.certificates {
+  list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.certificates a {
+  --badge: var(--color-accent);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--badge);
+  height: 100%;
+  line-height: 1.35;
+}
+.certificates a[data-issuer="Udemy"] {
+  --badge: #c9a6ff;
+}
+.certificates a[data-issuer="MongoDB"] {
+  --badge: #76ecaa;
+}
+.certificates a[data-issuer="Anthropic"] {
+  --badge: #ffad90;
+}
+.certificates a[data-issuer="Hola Mundo"] {
+  --badge: #ffd482;
+}
+.certificates a[data-issuer="Google"] {
+  --badge: #91bfff;
+}
+.certificates a:is(:hover, :focus-visible) {
+  border-color: currentColor;
+}
+.certificates strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.certificates small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-top: 0.3rem;
+}
+.certificates__toggle {
+  display: flex;
+  margin: 1.2rem auto 0;
+}
+.certificates__extra {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .certificates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .education__studies,
+  .certificates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .certificates__filters button {
+    font-size: 0.875rem;
+    padding-inline: 0.75rem;
+  }
+}
+@media (scripting: none) {
+  .certificates__extra {
+    display: block;
+  }
+  .certificates__filters,
+  .certificates__toggle {
+    display: none;
+  }
+}

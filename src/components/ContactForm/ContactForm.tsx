@@ -1,176 +1,81 @@
-import React, { useState, useEffect, useRef } from "react";
-import type { ChangeEvent } from "react";
+import { useState, useEffect, useRef, type SubmitEvent, type MouseEvent } from "react";
+import {
+  contactFields,
+  fieldLimits,
+  validateContact,
+  formatMessage,
+  type ContactValues,
+  type FieldName,
+  type FormErrors,
+} from "./contactFields";
+import { mailto } from "../../utils/mailto";
+import { CONTACT_EMAIL } from "../../data/portfolioData";
 import "./ContactForm.css";
 
-// ── Tipos ─────────────────────────────────────
 interface ContactFormProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-interface FormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-interface FormErrors {
-  name?: string;
-  email?: string;
-  subject?: string;
-  message?: string;
-}
-
-type SubmitStatus = "idle" | "sending" | "success" | "error";
-
-// ── Estado inicial del formulario ─────────────
-const INITIAL_FORM: FormData = {
-  name: "",
-  email: "",
-  subject: "",
-  message: "",
-};
-
-// ── Regex simple de validación de email ───────
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const INITIAL_FORM: ContactValues = { name: "", email: "", subject: "", message: "" };
 
 export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
-  const [formData, setFormData] = useState<FormData>(INITIAL_FORM);
+  const [formData, setFormData] = useState<ContactValues>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<SubmitStatus>("idle");
-  const modalRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // ── Cerrar con tecla Escape ─────────────────
   useEffect(() => {
-    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) return;
 
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-
-    document.addEventListener("keydown", handleEsc);
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isOpen, onClose]);
-
-  //  Bloquear scroll del body cuando el modal está abierto
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    const opener = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
     return () => {
-      document.body.style.overflow = "";
+      dialog.close();
+      if (opener instanceof HTMLElement) opener.focus();
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
-  //  Validación de campos
-  const validate = (data: FormData): FormErrors => {
-    const newErrors: FormErrors = {};
+  function updateField(name: FieldName, value: string) {
+    setFormData((previous) => ({ ...previous, [name]: value }));
+    if (errors[name]) setErrors((previous) => ({ ...previous, [name]: undefined }));
+  }
 
-    if (!data.name.trim()) {
-      newErrors.name = "El nombre es obligatorio";
-    } else if (data.name.trim().length < 2) {
-      newErrors.name = "Mínimo 2 caracteres";
-    }
-
-    if (!data.email.trim()) {
-      newErrors.email = "El email es obligatorio";
-    } else if (!EMAIL_REGEX.test(data.email)) {
-      newErrors.email = "Formato de email inválido";
-    }
-
-    if (!data.subject.trim()) {
-      newErrors.subject = "El asunto es obligatorio";
-    }
-
-    if (!data.message.trim()) {
-      newErrors.message = "El mensaje es obligatorio";
-    } else if (data.message.trim().length < 10) {
-      newErrors.message = "Mínimo 10 caracteres";
-    }
-
-    return newErrors;
-  };
-
-  // Manejo de cambio en inputs
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-
-    // Limpiar el error del campo al escribir
-    if (errors[name as keyof FormErrors]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
-
-  //Envío del formulario
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    // Validar antes de enviar
-    const validationErrors = validate(formData);
-    if (Object.keys(validationErrors).length > 0) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const validationErrors = validateContact(formData);
+    const firstInvalid = contactFields.find((field) => validationErrors[field.name]);
+    if (firstInvalid) {
       setErrors(validationErrors);
+      event.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid.name}"]`)?.focus();
       return;
     }
+    window.location.href = mailto(CONTACT_EMAIL, formData.subject, formatMessage(formData));
+  }
 
-    setStatus("sending");
-
-    try {
-      // ─────────────────────────────────────────
-      //  TODO: Conectar aquí el backend real.
-
-      //  API propia:
-      //    await fetch('/api/contact', {
-      //      method: 'POST',
-      //      headers: { 'Content-Type': 'application/json' },
-      //      body: JSON.stringify(formData),
-      //    });
-      // ─────────────────────────────────────────
-
-      // Simulación temporal
-
-      setStatus("success");
-
-      // Reset del formulario tras 2s y cierre del modal
-      setTimeout(() => {
-        setFormData(INITIAL_FORM);
-        setStatus("idle");
-        onClose();
-      }, 2000);
-    } catch (err) {
-      console.error("Error enviando formulario:", err);
-      setStatus("error");
-    }
-  };
-
-  // Click en backdrop: cerrar solo si es fuera del modal
-  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) onClose();
-  };
+  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target === event.currentTarget) onClose();
+  }
 
   if (!isOpen) return null;
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
+      onCancel={onClose}
       className="contact-form__backdrop"
       onClick={handleBackdropClick}
-      role="dialog"
-      aria-modal="true"
       aria-labelledby="contact-form-title"
     >
-      <div className="contact-form__modal" ref={modalRef}>
-        {/* ── Header ── */}
+      <div className="contact-form__modal">
         <div className="contact-form__header">
           <div>
             <p className="contact-form__label">// Formulario</p>
             <h2 id="contact-form-title" className="contact-form__title">
-              Envíame un{" "}
-              <span className="contact-form__title-accent">mensaje</span>
+              Envíame un <span className="contact-form__title-accent">mensaje</span>
             </h2>
           </div>
           <button
@@ -185,115 +90,59 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
           </button>
         </div>
 
-        {/* ── Formulario ── */}
         <form onSubmit={handleSubmit} noValidate className="contact-form__form">
-          {/* Nombre */}
-          <div className="contact-form__field">
-            <label htmlFor="name" className="contact-form__field-label">
-              Nombre
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className={`contact-form__input ${errors.name ? "contact-form__input--error" : ""}`}
-              placeholder="Tu nombre"
-              disabled={status === "sending"}
-              autoComplete="name"
-            />
-            {errors.name && (
-              <span className="contact-form__error">{errors.name}</span>
-            )}
-          </div>
+          {contactFields.map(({ name, label, placeholder }) => {
+            const id = `contact-${name}`;
+            const error = errors[name];
+            const props = {
+              id,
+              name,
+              placeholder,
+              required: true,
+              maxLength: fieldLimits[name],
+              value: formData[name],
+              "aria-invalid": Boolean(error),
+              "aria-describedby": error ? `${id}-error` : undefined,
+            };
 
-          {/* Email */}
-          <div className="contact-form__field">
-            <label htmlFor="email" className="contact-form__field-label">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={`contact-form__input ${errors.email ? "contact-form__input--error" : ""}`}
-              placeholder="tu@email.com"
-              disabled={status === "sending"}
-              autoComplete="email"
-            />
-            {errors.email && (
-              <span className="contact-form__error">{errors.email}</span>
-            )}
-          </div>
-
-          {/* Asunto */}
-          <div className="contact-form__field">
-            <label htmlFor="subject" className="contact-form__field-label">
-              Asunto
-            </label>
-            <input
-              type="text"
-              id="subject"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              className={`contact-form__input ${errors.subject ? "contact-form__input--error" : ""}`}
-              placeholder="¿Sobre qué quieres hablar?"
-              disabled={status === "sending"}
-            />
-            {errors.subject && (
-              <span className="contact-form__error">{errors.subject}</span>
-            )}
-          </div>
-
-          {/* Mensaje */}
-          <div className="contact-form__field">
-            <label htmlFor="message" className="contact-form__field-label">
-              Mensaje
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              className={`contact-form__textarea ${errors.message ? "contact-form__input--error" : ""}`}
-              placeholder="Cuéntame tu proyecto o idea..."
-              rows={5}
-              disabled={status === "sending"}
-            />
-            {errors.message && (
-              <span className="contact-form__error">{errors.message}</span>
-            )}
-          </div>
-
-          {/* Mensaje de éxito / error */}
-          {status === "success" && (
-            <div className="contact-form__status contact-form__status--success">
-              ✓ Mensaje enviado correctamente. Te responderé pronto.
-            </div>
-          )}
-          {status === "error" && (
-            <div className="contact-form__status contact-form__status--error">
-              ✕ Error al enviar. Inténtalo de nuevo o escríbeme directamente por
-              email.
-            </div>
-          )}
-
-          {/* Botón submit */}
-          <button
-            type="submit"
-            className="contact-form__submit"
-            disabled={status === "sending" || status === "success"}
-          >
-            {status === "sending" && "Enviando..."}
-            {status === "success" && "Enviado ✓"}
-            {(status === "idle" || status === "error") && "Enviar mensaje →"}
+            return (
+              <div className="contact-form__field" key={name}>
+                <label htmlFor={id} className="contact-form__field-label">
+                  {label}
+                </label>
+                {name === "message" ? (
+                  <textarea
+                    {...props}
+                    className="contact-form__textarea"
+                    rows={5}
+                    onChange={(event) => updateField(name, event.target.value)}
+                  />
+                ) : (
+                  <input
+                    {...props}
+                    className="contact-form__input"
+                    type={name === "email" ? "email" : "text"}
+                    autoComplete={name === "subject" ? undefined : name}
+                    onChange={(event) => updateField(name, event.target.value)}
+                  />
+                )}
+                {error && (
+                  <span role="alert" id={`${id}-error`} className="contact-form__error">
+                    {error}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+          <p className="contact-form__hint">
+            Revisa y envía el borrador en tu aplicación de correo. Si no se abre, escríbeme a{" "}
+            {CONTACT_EMAIL}.
+          </p>
+          <button type="submit" className="contact-form__submit">
+            Abrir borrador de correo ↗
           </button>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }

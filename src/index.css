@@ -1,30 +1,28 @@
-/* ─────────────────────────────────────────────
-   Google Fonts
-   ───────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap');
-
-/* ─────────────────────────────────────────────
-   Design tokens
-   ───────────────────────────────────────────── */
 :root {
-  --font-heading: 'Syne', sans-serif;
-  --font-body:    'Space Mono', monospace;
+  --navbar-height: 64px;
+  --font-body: system-ui, "Segoe UI", sans-serif;
+  --font-heading: "Segoe UI Variable Display", var(--font-body);
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --color-error: #ff9090;
 
-  --color-bg:          #050508;
-  --color-surface:     #0d0d12;
-  --color-border:      rgba(255, 255, 255, 0.08);
+  --color-bg: #080d18;
+  --color-surface: #111b2b;
+  --color-border: #344359;
 
-  --color-text:        #e8e8f0;
-  --color-text-muted:  #6b6b80;
+  --color-text: #f4f7ff;
+  --color-text-muted: #bfcee0;
 
-  --color-accent:       #00e5ff;
+  --color-accent: #60ecec;
   --color-accent-hover: #00c8e0;
 }
 
 /* ─────────────────────────────────────────────
    Reset
    ───────────────────────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -32,7 +30,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  scroll-padding-top: var(--navbar-height);
 }
 
 body {
@@ -42,7 +40,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -50,7 +48,8 @@ a {
   text-decoration: none;
 }
 
-img, svg {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -61,4 +60,25 @@ button {
   cursor: pointer;
   font: inherit;
   color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
 }

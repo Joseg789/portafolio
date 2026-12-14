@@ -1,23 +1,23 @@
+import type { Technology } from "../data/technologyLogos";
+
 export interface Project {
-  id: number;
-  num: string;
+  slug: string;
+  category: "client" | "training";
+  period?: string;
+  screenshots: { desktop: string; mobile: string };
+  study: { challenge: string; solution: string; result: string };
   title: string;
   description: string;
-  tags: string[];
-  featured: boolean;
-  url?: string;
-  repo?: string;
-}
-
-export interface Skill {
-  name: string;
-  level: number; // 0–100
-  featured?: boolean;
+  technologies: Technology[];
+  art?: "schedule" | "elite" | "movement" | "shop";
+  url: string;
+  requiresAccess?: boolean;
+  repositories: Record<string, string>;
 }
 
 export interface SkillCategory {
   category: string;
-  items: Skill[];
+  items: Technology[];
 }
 
 export interface SocialLink {
@@ -28,5 +28,5 @@ export interface SocialLink {
 
 export interface NavLink {
   label: string;
-  href: string;
+  id: string;
 }

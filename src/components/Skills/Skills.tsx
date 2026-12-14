@@ -1,72 +1,47 @@
+import { useState } from "react";
 import { SKILLS_DATA } from "../../data/portfolioData";
-import { useInView } from "../../hooks/useInView";
-import type { Skill } from "../../types";
+import TechnologyLogo from "../icons/TechnologyLogo";
 import "./Skills.css";
 
-//Sub-component
-interface SkillRowProps {
-  skill: Skill;
-  animate: boolean;
-  delay: number;
-}
-
-function SkillRow({ skill, animate, delay }: SkillRowProps) {
-  return (
-    <div
-      className={`skill-row ${skill.featured ? "skill-row--featured" : ""}`}
-      style={{ animationDelay: `${delay}s` }}
-    >
-      <div className="skill-row__header">
-        <span className="skill-row__name">{skill.name}</span>
-        <span className="skill-row__level">{skill.level}%</span>
-      </div>
-      <div
-        className="skill-row__track"
-        role="progressbar"
-        aria-valuenow={skill.level}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <div
-          className="skill-row__fill"
-          style={{ width: animate ? `${skill.level}%` : "0%" }}
-        />
-      </div>
-    </div>
-  );
-}
-
-// Main component
 export default function Skills() {
-  const [ref, inView] = useInView<HTMLElement>();
+  const [selected, setSelected] = useState(SKILLS_DATA[0]);
 
   return (
-    <section
-      id="skills"
-      ref={ref}
-      className={`skills section ${inView ? "skills--visible" : ""}`}
-      aria-label="Skills y tecnologías"
-    >
-      <p className="section__label">// Skills</p>
-
-      <div className="skills__grid">
+    <section id="skills" className="section" aria-labelledby="skills-title">
+      <h2 id="skills-title" className="section__label">
+        Tecnologías
+      </h2>
+      <div className="skills__summary">
         {SKILLS_DATA.map(({ category, items }) => (
-          <div key={category} className="skills__category">
-            <h3 className="skills__category-title">{category}</h3>
-
-            <div className="skills__list">
-              {items.map((skill, i) => (
-                <SkillRow
-                  key={skill.name}
-                  skill={skill}
-                  animate={inView}
-                  delay={0.1 + i * 0.08}
-                />
-              ))}
-            </div>
-          </div>
+          <p key={category}>
+            <strong>{category}</strong> · {items.join(", ")}
+          </p>
         ))}
       </div>
+      <div className="filters skills__filters" role="group" aria-label="Categorías de tecnologías">
+        {SKILLS_DATA.map((group) => (
+          <button
+            key={group.category}
+            aria-pressed={selected === group}
+            aria-controls="skills-list"
+            onClick={() => setSelected(group)}
+          >
+            {group.category}
+          </button>
+        ))}
+      </div>
+      <ul
+        className="skills__list"
+        id="skills-list"
+        aria-live="polite"
+        aria-label={selected.category}
+      >
+        {selected.items.map((name) => (
+          <li key={name}>
+            <TechnologyLogo name={name} showName />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

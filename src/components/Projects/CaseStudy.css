@@ -1,0 +1,129 @@
+body:has(.case[open]) {
+  overflow: hidden;
+}
+.case {
+  margin: auto;
+  width: min(1120px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  color: var(--color-text);
+  border: 1px solid #486280;
+  background: #0e1828;
+  border-radius: 1.5rem;
+  overscroll-behavior: contain;
+  scroll-padding-top: 7rem;
+}
+.case::backdrop {
+  background: #030815d9;
+  backdrop-filter: blur(7px);
+}
+.case__inner {
+  --pad: clamp(1rem, 3vw, 2rem);
+}
+.case__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #101e31;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--pad);
+  border-bottom: 1px solid var(--color-border);
+}
+.case__header h2 {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  line-height: 1.2;
+}
+.case__close {
+  margin-left: auto;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 1.7rem;
+  border: 1px solid #627895;
+  line-height: 1;
+  border-radius: 50%;
+}
+.case__close:hover {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+.case__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--pad);
+  padding: var(--pad);
+}
+.case__gallery {
+  align-self: start;
+  min-width: 0;
+}
+.case__tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.case__tabs button {
+  min-height: 44px;
+  border-radius: 2rem;
+  border: 1px solid #667d97;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+}
+.case__tabs button[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: transparent;
+}
+.case figure[data-view="mobile"] .project-shot {
+  width: min(100%, 225px);
+  margin: auto;
+}
+.case figcaption {
+  margin-top: 0.8rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+.case__story h3 {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+}
+.case__story p {
+  margin: 0.3rem 0 1.15rem;
+  color: #d5dfef;
+}
+
+@media (max-width: 840px) {
+  .case__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case__header .project-art {
+    display: none;
+  }
+  .case__header {
+    gap: 0.4rem;
+  }
+  .case__tabs button {
+    flex: 1;
+    padding-inline: 0.4rem;
+  }
+}
+@media (max-height: 460px) {
+  .case__header {
+    position: static;
+  }
+}
+@media (scripting: none) {
+  .case:not([open]) {
+    display: block;
+    position: static;
+    width: auto;
+    max-height: none;
+  }
+  .case__header,
+  .case__gallery,
+  .project-card__study {
+    display: none;
+  }
+}

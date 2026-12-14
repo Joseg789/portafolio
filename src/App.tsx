@@ -1,37 +1,32 @@
-import { ParticlesBackground } from "./components/ParticlesBackground/ParticlesBackground";
-import Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Hero/Hero";
-import About from "./components/About/About";
-import Skills from "./components/Skills/Skills";
-import Projects from "./components/Projects/Projects";
-import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
-
+import Education from "./components/Education/Education";
 import "./components/shared.css";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Experience from "./components/Experience/Experience";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 import "./App.css";
 
 export default function App() {
   return (
-    <div className="app-container">
-      {/* ── Fixed particle canvas (background layer) ── */}
-      <div className="app-background" aria-hidden="true">
-        <ParticlesBackground />
-      </div>
-
-      {/* ── All visible content (foreground layer) ── */}
-      <div className="app-content">
-        <Navbar />
-
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Contact />
-        </main>
-
-        <Footer />
-      </div>
-    </div>
+    <>
+      <a className="skip" href="#main">
+        Saltar al contenido
+      </a>
+      <Navbar />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Education />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

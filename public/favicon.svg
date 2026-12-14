@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>JS</title>
+  <rect width="32" height="32" rx="7" fill="#080d18"/>
+  <path fill="#38ecf7" d="M9 8H19L12 21Q10 24 7 24H5Q1 24 2 20L4 16H8L6 20H8L13 12H7Z"/>
+  <path fill="#ac8bff" d="M31 8H23Q21 8 20 10L17 15Q16 18 19 18H24L23 20H16L14 24H24Q26 24 27 22L29 17Q30 14 27 14H22L23 12H29Z"/>
+</svg>

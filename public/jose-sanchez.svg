@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 240 1030 750" fill="none">
+  <title>Jose Sanchez · JS</title>
+  <defs>
+    <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="310" y1="620" x2="1050" y2="780">
+      <stop stop-color="#00eef5"/>
+      <stop offset=".45" stop-color="#36baff"/>
+      <stop offset="1" stop-color="#a14aff"/>
+    </linearGradient>
+    <linearGradient id="arc">
+      <stop stop-color="#04eef4"/>
+      <stop offset="1" stop-color="#9853ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#arc)" d="M661 410C881 298 1140 260 1056 430L1046 430C1117 280 874 323 681 410Z"/>
+  <path fill="url(#arc)" d="M218 795C-37 1089 577 915 764 822L782 824C553 958 -38 1082 208 804Z"/>
+  <g fill="url(#brand)">
+    <path d="M402 417H729L505 794Q480 837 438 837H264C198 837 159 790 186 726L226 647H359L318 727H411Q429 727 439 708L534 517H346Z"/>
+    <path d="M1103 417H802Q760 417 733 460L637 619C637 650 658 669 691 669H881Q903 669 894 690L886 706Q876 727 858 727H576L508 837H893C941 837 980 807 998 768L1043 667C1065 615 1034 576 989 576H805Q781 576 792 551L801 532Q808 517 825 517H1049Z"/>
+  </g>
+  <path fill="#08eef5" d="M1092 261Q1099 302 1139 310Q1099 317 1092 358Q1085 317 1044 310Q1085 302 1092 261Z"/>
+</svg>
