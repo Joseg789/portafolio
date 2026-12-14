@@ -31,7 +31,7 @@ export default function Skills() {
         ))}
       </div>
       <ul
-        className="skills__list"
+        className="technology-grid skills__list"
         id="skills-list"
         aria-live="polite"
         aria-label={selected.category}

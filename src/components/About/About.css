@@ -73,37 +73,16 @@
 }
 .about__learning h3 {
   font-size: clamp(1.3rem, 2vw, 1.55rem);
+  margin-bottom: 0.4rem;
+}
+.about__learning p {
+  color: var(--color-text-muted);
   margin-bottom: 1rem;
 }
-.about__learning dl {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-.about__learning dl > div {
-  padding-top: 0.85rem;
-  border-top: 2px solid var(--color-border);
-}
-.about__learning dt {
-  color: var(--color-accent);
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-}
-.about__learning dl > div:nth-child(even) dt {
-  color: #c3b4ff;
-}
-.about__learning dd {
-  color: var(--color-text-muted);
-  font-size: 0.975rem;
-}
-@media (max-width: 1000px) {
-  .about__learning dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .about__learning dl {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+@media (max-width: 375px) {
+  .about__learning .technology {
+    font-size: 0.8125rem;
+    gap: 0.35rem;
+    padding-inline: 0.35rem;
   }
 }

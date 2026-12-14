@@ -100,3 +100,27 @@
   color: var(--color-bg);
   border-color: transparent;
 }
+
+.technology-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  list-style: none;
+  gap: 0.5rem;
+}
+@media (max-width: 960px) {
+  .technology-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .technology-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .technology-grid .technology {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .technology-grid .technology img {
+    width: 1.5rem;
+  }
+}

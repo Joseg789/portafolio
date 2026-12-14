@@ -1,3 +1,9 @@
+import n8n from "devicon/icons/n8n/n8n-original.svg";
+import agent from "../components/icons/agent.svg";
+import mcp from "../components/icons/mcp.svg";
+import llm from "../components/icons/llm.svg";
+import prompt from "../components/icons/prompt.svg";
+import rag from "../components/icons/rag.svg";
 import html from "devicon/icons/html5/html5-original.svg";
 import react from "devicon/icons/react/react-original.svg";
 import typescript from "devicon/icons/typescript/typescript-original.svg";
@@ -25,6 +31,12 @@ import linux from "devicon/icons/linux/linux-original.svg";
 import vitest from "devicon/icons/vitest/vitest-original.svg";
 
 export const technologyLogos = {
+  "Agentes de IA": { src: agent },
+  MCP: { src: mcp },
+  LLM: { src: llm },
+  Prompts: { src: prompt },
+  RAG: { src: rag },
+  n8n: { src: n8n },
   HTML: { src: html },
   React: { src: react },
   TypeScript: { src: typescript },

@@ -1,6 +1,18 @@
+import TechnologyLogo from "../icons/TechnologyLogo";
 import { PROFILE, CLIENT_PROJECTS, TRAINING_PROJECTS } from "../../data/portfolioData";
 import { CERTIFICATIONS } from "../../data/certifications";
 import "./About.css";
+
+const learningTopics = [
+  "Agentes de IA",
+  "MCP",
+  "LLM",
+  "Prompts",
+  "RAG",
+  "n8n",
+  "NestJS",
+  "Next.js",
+] as const;
 
 const highlights = [
   { href: "#projects", value: CLIENT_PROJECTS.length, label: "Proyectos para clientes" },
@@ -50,26 +62,17 @@ export default function About() {
       </div>
       <div className="about__learning">
         <h3>Lo que estoy aprendiendo</h3>
-        <dl>
-          <div>
-            <dt>Agentes de IA</dt>
-            <dd>
-              Patrones de diseño para crear agentes y conectarlos a herramientas mediante MCP.
-            </dd>
-          </div>
-          <div>
-            <dt>Modelos de lenguaje</dt>
-            <dd>Ingeniería de prompts para LLM y generación aumentada por recuperación (RAG).</dd>
-          </div>
-          <div>
-            <dt>Automatización con n8n</dt>
-            <dd>Diseño de flujos de trabajo para conectar aplicaciones y automatizar tareas.</dd>
-          </div>
-          <div>
-            <dt>Desarrollo web</dt>
-            <dd>Creación de API con NestJS y desarrollo de aplicaciones con Next.js.</dd>
-          </div>
-        </dl>
+        <p>
+          Estudio patrones para crear agentes de IA, ingeniería de prompts y automatización de
+          flujos con n8n.
+        </p>
+        <ul className="technology-grid">
+          {learningTopics.map((name) => (
+            <li key={name}>
+              <TechnologyLogo name={name} showName />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

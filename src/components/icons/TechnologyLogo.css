@@ -132,3 +132,22 @@
 .technology[data-brand="HTML"] {
   --brand: #ef652a;
 }
+
+.technology[data-brand="Agentes de IA"] {
+  --brand: #60ecec;
+}
+.technology[data-brand="MCP"] {
+  --brand: #c3a6ff;
+}
+.technology[data-brand="LLM"] {
+  --brand: #79b8ff;
+}
+.technology[data-brand="Prompts"] {
+  --brand: #ffc474;
+}
+.technology[data-brand="RAG"] {
+  --brand: #61e4ae;
+}
+.technology[data-brand="n8n"] {
+  --brand: #ff6d5a;
+}

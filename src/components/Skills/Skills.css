@@ -1,14 +1,3 @@
-.skills__list {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  list-style: none;
-  gap: 0.5rem;
-}
-@media (max-width: 960px) {
-  .skills__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
 @media (max-width: 600px) {
   .skills__filters {
     flex-wrap: nowrap;
@@ -19,18 +8,7 @@
     padding-inline: 0.35rem;
     font-size: 0.875rem;
   }
-  .skills__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .skills__list .technology {
-    flex-direction: row;
-    justify-content: flex-start;
-  }
-  .skills__list img {
-    width: 1.5rem;
-  }
 }
-
 .skills__summary {
   display: none;
 }
