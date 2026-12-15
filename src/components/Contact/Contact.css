@@ -54,6 +54,9 @@
 .contact__profile {
   font-weight: 600;
 }
+.contact__whatsapp svg {
+  color: #43eb82;
+}
 .contact__email {
   flex-wrap: wrap;
   margin-top: 0.2rem;
@@ -106,5 +109,16 @@
   }
   .contact .btn {
     width: 100%;
+  }
+  .contact .contact__profiles {
+    gap: 0.25rem;
+  }
+  .contact__profile {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .contact__profile span {
+    display: none;
   }
 }

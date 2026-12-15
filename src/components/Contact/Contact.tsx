@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONTACT_EMAIL, CONTACT_PHONE, PROFILE, SOCIAL_PROFILES } from "../../data/portfolioData";
 import { socialIcons } from "../icons/socialIcons";
+import WhatsAppIcon from "../icons/WhatsAppIcon";
 import ContactForm from "../ContactForm";
 import plane from "./plane.svg";
 import "./Contact.css";
@@ -97,10 +98,18 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Icon /> {label} ↗
+                  <Icon /> {label} <span aria-hidden="true">↗</span>
                 </a>
               );
             })}
+            <a
+              className="contact__profile contact__whatsapp"
+              href={`https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon /> WhatsApp <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <ContactEmail />
         </div>
