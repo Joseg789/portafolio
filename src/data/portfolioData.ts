@@ -12,6 +12,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const CONTACT_EMAIL = "joseg191.js@gmail.com";
+export const CONTACT_PHONE = "+34 699 017 711";
 
 export const SOCIAL_PROFILES: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/Joseg789", icon: "github" },
@@ -62,19 +63,20 @@ export const SKILLS_DATA: SkillCategory[] = [
 export const PROJECTS_DATA: Project[] = [
   {
     art: "schedule",
-    title: "Esatur Horarios",
+    title: "Workflow - Horarios",
     slug: "esatur",
     category: "client",
     period: "Ago. 2026 – oct. 2026",
     description:
       "Automaticé parte de la planificación de turnos para que el gerente dedicara menos tiempo a preparar el cuadrante mensual.",
     screenshots: {
-      desktop: "Cuadrante mensual de Esatur con turnos por categoría y nombres ocultos.",
+      desktop:
+        "Cuadrante mensual de Workflow - Horarios con turnos por categoría y nombres ocultos.",
       mobile: "Resumen de horarios con el número de empleados y turnos del mes.",
     },
     study: {
       challenge:
-        "El gerente tenía que cruzar turnos, descansos y peticiones del personal para preparar el mes. Cuando cambiaba una asignación, necesitaba ver cómo afectaba al resto del equipo.",
+        "Preparar el cuadrante mensual le llevaba horas al gerente. Cada vez que alguien pedía un cambio de turno, tenía que volver a comprobar los descansos del equipo y si quedaba personal suficiente en cada categoría.",
       solution:
         "Conecté el calendario de React a una API REST con Node.js, Express y MongoDB. La cuadrícula agrupa al personal por categoría y usa colores para distinguir turnos y ausencias. Añadí filtros y una vista diaria para revisar la cobertura.",
       result:
@@ -102,7 +104,7 @@ export const PROJECTS_DATA: Project[] = [
     },
     study: {
       challenge:
-        "La academia necesitaba explicar el programa del campamento y recibir inscripciones. El equipo también tenía que consultar las solicitudes y organizar a los participantes por grupos.",
+        "Cada inscripción al campamento implicaba varias tareas para la academia. El equipo tenía que revisar la solicitud, asignar un grupo y comprobar el pago. Para organizar los grupos necesitaba saber en qué punto estaba cada inscripción.",
       solution:
         "Separé la web pública del panel de administración. La primera presenta el campamento y da acceso al formulario. En el panel organicé las vistas de inscripciones, alumnos, grupos y pagos. Ambas partes usan una API con Express y MongoDB.",
       result:
@@ -132,7 +134,7 @@ export const PROJECTS_DATA: Project[] = [
     },
     study: {
       challenge:
-        "La fisioterapeuta quería explicar en qué consiste su especialidad y facilitar el primer contacto. También necesitaba conservar los datos de las personas que pedían información.",
+        "Quien buscaba atención de fisioterapia necesitaba entender qué tratamientos ofrecía la profesional y cómo pedir una primera valoración. Después del primer contacto, la fisioterapeuta necesitaba localizar los datos de cada persona para retomar la conversación.",
       solution:
         "Organicé la web en componentes de React para presentar tratamientos, perfil profesional y testimonios. Situé la reserva de valoración en portada, añadí acceso directo a WhatsApp e incorporé la gestión de contactos.",
       result:
@@ -156,7 +158,7 @@ export const PROJECTS_DATA: Project[] = [
     },
     study: {
       challenge:
-        "Quería desarrollar las dos caras de una tienda online. Una persona debía poder explorar el catálogo y completar una compra de prueba, y otra debía poder gestionar los productos disponibles.",
+        "Cada cambio de catálogo puede requerir editar el código de la tienda. Quien administra los productos necesita poder actualizar las prendas por su cuenta, mientras que quien compra necesita encontrarlas por categoría o por nombre.",
       solution:
         "Implementé la navegación por categorías, la búsqueda y el carrito en React. Conecté la autenticación y el catálogo a una API con Node.js, Express y MongoDB. Separé la administración de productos del recorrido de compra.",
       result:

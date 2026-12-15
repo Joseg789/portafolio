@@ -11,7 +11,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Menú compacto y resumen de destinos sobre la imagen del vuelo.",
     },
     study: {
-      challenge: "Dar una entrada clara a un catálogo con destinos en cuatro continentes.",
+      challenge:
+        "Una persona que ya ha elegido continente quiere comparar los circuitos de esa región. En un catálogo con viajes por cuatro continentes, revisar destino por destino para encontrar las opciones relevantes lleva tiempo.",
       solution:
         "Organicé los circuitos por continente con componentes de React y separé las ofertas del catálogo general.",
       result:
@@ -32,7 +33,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Indicador circular y saldo disponible en una sola columna.",
     },
     study: {
-      challenge: "Mostrar cuánto dinero queda del presupuesto y dónde se ha gastado.",
+      challenge:
+        "Antes de hacer otra compra, ¿cuánto dinero queda disponible? Una lista de gastos obliga a sumar los importes, restarlos del presupuesto y revisar cada movimiento para saber en qué se ha ido el dinero.",
       solution:
         "Reuní los importes del presupuesto, el saldo y los gastos junto a un indicador porcentual.",
       result:
@@ -53,7 +55,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Controles para adivinar, saltar o reiniciar una palabra.",
     },
     study: {
-      challenge: "Mantener sincronizados los puntos, los errores y los saltos de cada partida.",
+      challenge:
+        "Cuando una palabra se resiste, el jugador tiene que decidir si arriesga otro intento o usa uno de sus tres saltos. Para decidir necesita saber cuántos errores lleva y cuántos saltos le quedan.",
       solution:
         "Centralicé los cambios de estado en un reducer de React y separé el formulario del marcador.",
       result: "Cada intento actualiza el marcador y el jugador puede saltar hasta tres palabras.",
@@ -73,7 +76,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Resultados en dos columnas bajo el historial de búsquedas.",
     },
     study: {
-      challenge: "Recuperar una consulta anterior sin volver a escribirla.",
+      challenge:
+        "Al probar varios términos de búsqueda, es fácil perder de vista un GIF que encajaba. Para recuperarlo hay que recordar la consulta exacta y comprobar si el archivo tiene el tamaño adecuado para compartirlo.",
       solution:
         "Separé la búsqueda en un hook de React y creé componentes para el historial y los resultados.",
       result: "Es posible repetir búsquedas y comparar las dimensiones y el peso de los GIF.",
@@ -93,7 +97,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Vista en columna con tres tareas de ejemplo.",
     },
     study: {
-      challenge: "Mostrar qué queda por hacer al volver a abrir la página.",
+      challenge:
+        "Si la lista de tareas se pierde al recargar la página, hay que reconstruirla de memoria. Al volver, lo importante es poder retomar los pendientes y saber cuántos quedan.",
       solution:
         "Separé el reloj, las alertas y la lista en componentes de React. Guardé las tareas en el navegador.",
       result: "Al recargar la página se mantienen las tareas y el contador de pendientes.",
@@ -113,7 +118,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Fila de películas de acción bajo la portada.",
     },
     study: {
-      challenge: "Facilitar la consulta de películas sin tener que recorrer todo el catálogo.",
+      challenge:
+        "Quien quiere ver una comedia tiene que descartar películas de otros géneros si todo aparece mezclado. Una vez elegidas las candidatas, necesita comparar de un vistazo el año y la valoración de cada una.",
       solution:
         "Separé los datos de las películas de la presentación y generé las tarjetas con JavaScript.",
       result:
@@ -133,7 +139,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Enlaces a la programación, la galería y las entradas sobre la portada.",
     },
     study: {
-      challenge: "Reunir los horarios, las imágenes y los precios de un festival en una página.",
+      challenge:
+        "Antes de comprar una entrada, los asistentes necesitan saber cuándo actúan sus artistas favoritos y qué incluye cada pase. Conocer solo el precio dificulta decidir si merece la pena pagar por el acceso VIP.",
       solution: "Dividí el contenido en secciones y añadí enlaces directos desde la cabecera.",
       result: "Los asistentes pueden consultar el cartel y comparar qué incluye cada entrada.",
     },
@@ -151,7 +158,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Portada con buscador, carrito y ventajas de los cursos.",
     },
     study: {
-      challenge: "Permitir seleccionar cursos mientras se recorre el catálogo.",
+      challenge:
+        "Al comparar varios cursos, es fácil olvidar cuáles se habían elegido al principio del catálogo. Quien sigue explorando necesita conservar su selección y consultarla sin perder el punto de la página en el que está.",
       solution:
         "Añadí acciones de JavaScript a las tarjetas para incorporar los cursos al carrito de la cabecera.",
       result: "El usuario puede consultar su selección sin abandonar el catálogo.",
@@ -170,7 +178,8 @@ export const TRAINING_DEMOS: Project[] = [
       mobile: "Catálogo de camisetas distribuido en dos columnas.",
     },
     study: {
-      challenge: "Mantener la legibilidad de los productos al cambiar el ancho de pantalla.",
+      challenge:
+        "En la pantalla de un móvil, tres camisetas por fila dejan poco espacio para apreciar cada estampado. Ampliar la página para ver un diseño dificulta comparar su precio con el de las demás.",
       solution:
         "Diseñé una cuadrícula adaptable con una estructura común para la foto, el nombre y el precio.",
       result: "El catálogo pasa de tres columnas en escritorio a dos en móvil.",
@@ -190,7 +199,7 @@ export const TRAINING_DEMOS: Project[] = [
     },
     study: {
       challenge:
-        "Explicar los servicios que ofrece un profesional independiente y facilitar el contacto.",
+        "Quien busca ayuda para crear una tienda online necesita saber si el profesional ofrece ese servicio y cómo explicarle su proyecto. Si el contacto queda escondido al final de la página, tiene que recorrerla entera para hacer una consulta.",
       solution:
         "Organicé la página en una presentación, una sección de servicios y un formulario con campos etiquetados.",
       result: "El visitante puede revisar los servicios y llegar al formulario desde la portada.",

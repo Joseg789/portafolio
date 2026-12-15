@@ -44,6 +44,10 @@
 .contact__profiles {
   margin-top: 1rem;
 }
+.contact__call svg {
+  color: var(--color-accent);
+}
+.contact__call,
 .contact__cv {
   border-color: #83b3d2;
 }
